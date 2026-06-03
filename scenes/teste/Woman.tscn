@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ci2umtv7pw8ap"]
+
+[ext_resource type="Texture2D" uid="uid://5g02e8xrj36u" path="res://assents/characters/womem-b5f4.png _.png" id="1_2i7jq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sryh"]
+atlas = ExtResource("1_2i7jq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tt5n"]
+atlas = ExtResource("1_2i7jq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe1vo"]
+atlas = ExtResource("1_2i7jq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ipoe"]
+atlas = ExtResource("1_2i7jq")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qas18"]
+atlas = ExtResource("1_2i7jq")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_idund"]
+animations = [{
+"frames": [{
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_7sryh")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_6tt5n")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_oe1vo")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_0ipoe")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_qas18")
+}],
+"loop": true,
+"name": &"Womam",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Woman" type="Node2D" unique_id=2110473213]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=385527574]
+texture_filter = 1
+position = Vector2(28.5, 32.500004)
+scale = Vector2(2.78125, 3.0312502)
+sprite_frames = SubResource("SpriteFrames_idund")
+animation = &"Womam"
+frame_progress = 0.66395086

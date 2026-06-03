@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b23tfeoal24nd"]
+
+[ext_resource type="Texture2D" uid="uid://cef7jp754tu1a" path="res://assents/World/world-b0a4.png" id="1_amfqp"]
+[ext_resource type="PackedScene" uid="uid://dmmj18ew6mcd8" path="res://scenes/PlayerScene.tscn" id="2_vmirn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npql1"]
+atlas = ExtResource("1_amfqp")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7trn"]
+atlas = ExtResource("1_amfqp")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2546i"]
+atlas = ExtResource("1_amfqp")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_25pys"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npql1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7trn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2546i")
+}],
+"loop": true,
+"name": &"World",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attgg"]
+size = Vector2(1148, 184)
+
+[node name="Teste1" type="Node2D" unique_id=1025435844]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2105741296]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=1396952545]
+texture_filter = 1
+position = Vector2(576.25006, 319.00003)
+scale = Vector2(17.960938, 20.3125)
+sprite_frames = SubResource("SpriteFrames_25pys")
+animation = &"World"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=266969913]
+position = Vector2(576, 553)
+shape = SubResource("RectangleShape2D_attgg")
+
+[node name="CharacterBody2D" parent="." unique_id=1303319094 instance=ExtResource("2_vmirn")]
+position = Vector2(525, 434)

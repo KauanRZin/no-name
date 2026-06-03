@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bcsf5oguvhjjp"]
+
+[ext_resource type="Texture2D" uid="uid://dfefq6axly4tr" path="res://assents/characters/man-b667.png" id="1_5uhwu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7x7dj"]
+atlas = ExtResource("1_5uhwu")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ye40y"]
+atlas = ExtResource("1_5uhwu")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5da5x"]
+atlas = ExtResource("1_5uhwu")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsbv2"]
+atlas = ExtResource("1_5uhwu")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yy8th"]
+atlas = ExtResource("1_5uhwu")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h8hsn"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_7x7dj")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ye40y")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_5da5x")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_fsbv2")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_yy8th")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Man" type="Node2D" unique_id=2089671095]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1155033609]
+texture_filter = 1
+position = Vector2(46.250004, 41)
+scale = Vector2(3.3593752, 3.1875)
+sprite_frames = SubResource("SpriteFrames_h8hsn")
+frame_progress = 0.002473679

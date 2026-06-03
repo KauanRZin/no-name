@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://e435wd67b4rd"]
+
+[ext_resource type="Texture2D" uid="uid://b71h88s656d5s" path="res://assents/World/partyRoom-b1cb.png" id="1_kuwdt"]
+[ext_resource type="PackedScene" uid="uid://bcsf5oguvhjjp" path="res://scenes/teste/Man.tscn" id="2_alb42"]
+[ext_resource type="PackedScene" uid="uid://conhpcgcso3yp" path="res://scenes/teste/Singer.tscn" id="3_1e2nu"]
+[ext_resource type="PackedScene" uid="uid://ci2umtv7pw8ap" path="res://scenes/teste/Woman.tscn" id="4_gol5u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kuwdt"]
+atlas = ExtResource("1_kuwdt")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alb42"]
+atlas = ExtResource("1_kuwdt")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e2nu"]
+atlas = ExtResource("1_kuwdt")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_56yys"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kuwdt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alb42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e2nu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Secret" type="Node2D" unique_id=155870849]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=278249291]
+texture_filter = 1
+position = Vector2(576.5, 324)
+scale = Vector2(18.109375, 20.0625)
+sprite_frames = SubResource("SpriteFrames_56yys")
+frame_progress = 0.6374336
+
+[node name="Man" parent="." unique_id=2089671095 instance=ExtResource("2_alb42")]
+position = Vector2(489, 354)
+
+[node name="Teste2" parent="." unique_id=1839525753 instance=ExtResource("3_1e2nu")]
+position = Vector2(878, 286)
+
+[node name="Woman" parent="." unique_id=2110473213 instance=ExtResource("4_gol5u")]
+position = Vector2(615, 362)

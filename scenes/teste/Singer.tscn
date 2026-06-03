@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://conhpcgcso3yp"]
+
+[ext_resource type="Texture2D" uid="uid://bhn8787uh4dxk" path="res://assents/characters/singer-b74f.png" id="1_gv8ap"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vbeh"]
+atlas = ExtResource("1_gv8ap")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j71oj"]
+atlas = ExtResource("1_gv8ap")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvlsd"]
+atlas = ExtResource("1_gv8ap")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug355"]
+atlas = ExtResource("1_gv8ap")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3hejn"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_5vbeh")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_j71oj")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_kvlsd")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ug355")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Teste2" type="Node2D" unique_id=1839525753]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2017709093]
+texture_filter = 1
+position = Vector2(38, 41)
+scale = Vector2(3.375, 3.5625)
+sprite_frames = SubResource("SpriteFrames_3hejn")
+frame_progress = 0.39344648

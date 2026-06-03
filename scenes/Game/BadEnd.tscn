@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cd4e6yriynduh"]
+
+[ext_resource type="Texture2D" uid="uid://cfv2nivifedqd" path="res://assents/World/Badend-b56e.png" id="1_x0pcc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0pcc"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up6xd"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p085y"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_peoyj"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brypc"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nohbk"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(320, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qsk7"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(384, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lcj3"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(448, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_461xx"]
+atlas = ExtResource("1_x0pcc")
+region = Rect2(0, 32, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_in1s4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0pcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_up6xd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p085y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peoyj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brypc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nohbk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qsk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lcj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_461xx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="BadEnd" type="Node2D" unique_id=1557128046]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=223424069]
+texture_filter = 1
+position = Vector2(573, 323.5)
+scale = Vector2(17.9375, 20.21875)
+sprite_frames = SubResource("SpriteFrames_in1s4")
