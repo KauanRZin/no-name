@@ -6,6 +6,7 @@ public partial class StateMove : PlayerState
 	// Called when the node enters the scene tree for the first time.
 	public override void Enter()
 	{
+		GD.Print("Andando");
 		//Player.GetNode<AnimationPlayer>("AnimationPlayer").Play("run");
 	}
 

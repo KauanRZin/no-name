@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://vc7oaw5fmitd"]
+
+[ext_resource type="Script" uid="uid://unfhikxhe5ue" path="res://scripts/Door.cs" id="1_eyv6f"]
+[ext_resource type="Texture2D" uid="uid://du03snatrx8b5" path="res://icon.svg" id="1_yfgsh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eyv6f"]
+size = Vector2(20, 41)
+
+[node name="Area2D" type="Area2D" unique_id=2126766943]
+script = ExtResource("1_eyv6f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1804835060]
+position = Vector2(0, -10.5)
+shape = SubResource("RectangleShape2D_eyv6f")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=143442343]
+position = Vector2(3.5762787e-07, -9)
+scale = Vector2(0.15625, 0.26757813)
+texture = ExtResource("1_yfgsh")

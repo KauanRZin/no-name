@@ -1,11 +1,12 @@
 using Godot;
 using System;
 
-public partial class FallState : PlayerState
+public partial class StateFall : PlayerState
 {
 	// Called when the node enters the scene tree for the first time.
 	public override void Enter()
 	{
+		GD.Print("Caindo");
 		//Player.GetNode<AnimationPlayer>("AnimationPlayer").Play("fall");
 	}
 

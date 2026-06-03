@@ -1,3 +1,50 @@
 [gd_scene format=3 uid="uid://dmmj18ew6mcd8"]
 
-[node name="PlayerScene" type="Node2D" unique_id=1758342140]
+[ext_resource type="Texture2D" uid="uid://c1p4lxqo5b3fi" path="res://assents/Sprite-0001.png" id="1_f302p"]
+[ext_resource type="Script" uid="uid://ck0ypfpktrbaw" path="res://scripts/Player/Player.cs" id="1_vdp4a"]
+[ext_resource type="Script" uid="uid://dw85xjt7qnx7o" path="res://scripts/Player/StateMachine.cs" id="3_qxfha"]
+[ext_resource type="Script" uid="uid://dx21evnxusemv" path="res://scripts/Player/States/StateIdle.cs" id="4_hao31"]
+[ext_resource type="Script" uid="uid://7skdv7mfjm06" path="res://scripts/Player/States/StateMove.cs" id="5_r34t3"]
+[ext_resource type="Script" uid="uid://01kj3u4ygxo5" path="res://scripts/Player/States/StateFall.cs" id="6_v53ad"]
+[ext_resource type="Script" uid="uid://djwlrturvi7y5" path="res://scripts/Player/States/StateJump.cs" id="7_aahds"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vdp4a"]
+radius = 6.0
+height = 24.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1303319094]
+script = ExtResource("1_vdp4a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1814742118]
+position = Vector2(-2, 3)
+shape = SubResource("CapsuleShape2D_vdp4a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1171041632]
+texture_filter = 1
+position = Vector2(1, 1.9999998)
+scale = Vector2(0.84375, 0.78125)
+texture = ExtResource("1_f302p")
+
+[node name="Label" type="Label" parent="." unique_id=575551531]
+offset_left = -14.0
+offset_top = -29.0
+offset_right = 13.0
+offset_bottom = -6.0
+rotation = -0.00024463653
+
+[node name="StateMachine" type="Node" parent="." unique_id=1315379648 node_paths=PackedStringArray("_initialState", "StateLabel")]
+script = ExtResource("3_qxfha")
+_initialState = NodePath("StateIdle")
+StateLabel = NodePath("../Label")
+
+[node name="StateIdle" type="Node" parent="StateMachine" unique_id=39889538]
+script = ExtResource("4_hao31")
+
+[node name="StateMove" type="Node" parent="StateMachine" unique_id=121585096]
+script = ExtResource("5_r34t3")
+
+[node name="StateFall" type="Node" parent="StateMachine" unique_id=1258451136]
+script = ExtResource("6_v53ad")
+
+[node name="StateJump" type="Node" parent="StateMachine" unique_id=388047615]
+script = ExtResource("7_aahds")

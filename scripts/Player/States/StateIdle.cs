@@ -5,6 +5,7 @@ public partial class StateIdle : PlayerState
 {
     public override void Enter()
 	{
+        GD.Print("Estou idle");
 		//Animacao
 	}
 
@@ -16,13 +17,10 @@ public partial class StateIdle : PlayerState
 		);
 
         if (Input.GetAxis("ui_left", "ui_right") != 0)
-            return "StateRun";
+            return "StateMove";
 
         if (Input.IsActionJustPressed("jump") && Player.IsOnFloor())
             return "StateJump";
-
-        if (Input.IsActionJustPressed("attack"))
-            return "StateAttack";
 
         return null;
     }
