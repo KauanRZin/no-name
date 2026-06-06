@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://cd4e6yriynduh"]
 
+[ext_resource type="Script" uid="uid://dny8nxv6lx7br" path="res://scripts/Manager/playAnimation.cs" id="1_up6xd"]
 [ext_resource type="Texture2D" uid="uid://cfv2nivifedqd" path="res://assents/World/Badend-b56e.png" id="1_x0pcc"]
+[ext_resource type="PackedScene" uid="uid://dmmj18ew6mcd8" path="res://scenes/PlayerScene.tscn" id="3_p085y"]
+[ext_resource type="AudioStream" uid="uid://cy8tsd7wu7a0" path="res://assents/sound/Fire.mp3" id="4_peoyj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x0pcc"]
 atlas = ExtResource("1_x0pcc")
@@ -78,10 +81,42 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0pcc"]
+size = Vector2(1155, 179)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_up6xd"]
+a = Vector2(-195, 257)
+b = Vector2(-193, -207)
+
 [node name="BadEnd" type="Node2D" unique_id=1557128046]
+script = ExtResource("1_up6xd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=223424069]
 texture_filter = 1
 position = Vector2(573, 323.5)
 scale = Vector2(17.9375, 20.21875)
 sprite_frames = SubResource("SpriteFrames_in1s4")
+
+[node name="Collision" type="StaticBody2D" parent="." unique_id=194554407]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=518417171]
+position = Vector2(573.5, 555.5)
+shape = SubResource("RectangleShape2D_x0pcc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Collision" unique_id=153181119]
+position = Vector2(191, 207)
+shape = SubResource("SegmentShape2D_up6xd")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Collision" unique_id=884733877]
+position = Vector2(1347, 211)
+shape = SubResource("SegmentShape2D_up6xd")
+
+[node name="badend" type="Marker2D" parent="." unique_id=1191864436]
+position = Vector2(912, 423)
+
+[node name="CharacterBody2D" parent="." unique_id=1303319094 instance=ExtResource("3_p085y")]
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=464260951]
+stream = ExtResource("4_peoyj")
+autoplay = true
+parameters/looping = true

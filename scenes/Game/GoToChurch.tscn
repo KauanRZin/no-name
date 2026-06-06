@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c7cgq5ew83cc8"]
+
+[ext_resource type="Script" uid="uid://ckxlil8pscfwf" path="res://scripts/Manager/Cutscene.cs" id="1_34emw"]
+[ext_resource type="Texture2D" uid="uid://brl1tqqe1736f" path="res://assents/World/Sprite-0001.png" id="1_xchom"]
+[ext_resource type="PackedScene" uid="uid://cvsc3ufowcdt2" path="res://scenes/Game/End.tscn" id="2_jt4rn"]
+
+[node name="GoToChurch" type="Node2D" unique_id=199241980]
+script = ExtResource("1_34emw")
+NextScene = ExtResource("2_jt4rn")
+Duration = 4.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1899166857]
+texture_filter = 1
+offset_left = -5.0
+offset_top = 5.0
+offset_right = 1150.0
+offset_bottom = 644.0
+texture = ExtResource("1_xchom")
+
+[node name="cutscene" type="Marker2D" parent="." unique_id=677258898]

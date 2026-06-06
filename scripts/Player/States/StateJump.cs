@@ -3,10 +3,17 @@ using System;
 
 public partial class StateJump : PlayerState
 {
+	[Export] public AudioStream JumpSound { get; set; }
+
 	public override void Enter()
 	{
 		Player.Velocity = new Vector2(Player.Velocity.X , Player.JumpVelocity);
-		//Player.GetNode<AnimationPlayer>("AnimationPlayer").Play("jump");
+		var sfx = Player.GetNodeOrNull<AudioStreamPlayer>("SFX");
+        if (sfx != null && JumpSound != null)
+        {
+            sfx.Stream = JumpSound;
+            sfx.Play();
+        }
 	}
 	
     public override string Process(double delta)

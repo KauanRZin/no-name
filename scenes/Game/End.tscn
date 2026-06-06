@@ -1,3 +1,45 @@
 [gd_scene format=3 uid="uid://cvsc3ufowcdt2"]
 
+[ext_resource type="Texture2D" uid="uid://bjv4hpfetcnxr" path="res://assents/World/END-b45f.png" id="1_4kldh"]
+[ext_resource type="PackedScene" uid="uid://dmmj18ew6mcd8" path="res://scenes/PlayerScene.tscn" id="2_slwpe"]
+[ext_resource type="AudioStream" uid="uid://dkd7xfixyr6wj" path="res://assents/sound/Soundtrack.mp3" id="3_lluh4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slwpe"]
+size = Vector2(1155, 179)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_lluh4"]
+a = Vector2(-195, 257)
+b = Vector2(-193, -207)
+
 [node name="End" type="Node2D" unique_id=1738265794]
+
+[node name="Collision" type="StaticBody2D" parent="." unique_id=418063247]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=2115646923]
+position = Vector2(573.5, 555.5)
+shape = SubResource("RectangleShape2D_slwpe")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Collision" unique_id=275555192]
+position = Vector2(191, 207)
+shape = SubResource("SegmentShape2D_lluh4")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Collision" unique_id=235263427]
+position = Vector2(1347, 211)
+shape = SubResource("SegmentShape2D_lluh4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1841866757]
+texture_filter = 1
+position = Vector2(576.49994, 324.5)
+scale = Vector2(18.078125, 20.156248)
+texture = ExtResource("1_4kldh")
+
+[node name="end" type="Marker2D" parent="." unique_id=692810582]
+position = Vector2(37, 430)
+
+[node name="CharacterBody2D" parent="." unique_id=1303319094 instance=ExtResource("2_slwpe")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=32772149]
+stream = ExtResource("3_lluh4")
+volume_db = -18.767
+autoplay = true
+parameters/looping = false

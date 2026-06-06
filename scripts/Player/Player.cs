@@ -13,6 +13,7 @@ public partial class Player : CharacterBody2D
 	public override void _Ready()
 	{
 		Gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").As<float>();
+		CallDeferred(MethodName.TrySpawn);
 	}
 	
 

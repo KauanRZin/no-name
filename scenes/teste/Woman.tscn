@@ -41,11 +41,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_qas18")
 }],
 "loop": true,
-"name": &"Womam",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": true,
 "name": &"default",
 "speed": 5.0
 }]
@@ -57,5 +52,3 @@ texture_filter = 1
 position = Vector2(28.5, 32.500004)
 scale = Vector2(2.78125, 3.0312502)
 sprite_frames = SubResource("SpriteFrames_idund")
-animation = &"Womam"
-frame_progress = 0.66395086

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cqe7fr02egwjo"]
+
+[ext_resource type="Script" uid="uid://ckxlil8pscfwf" path="res://scripts/Manager/Cutscene.cs" id="1_1yyiv"]
+[ext_resource type="Texture2D" uid="uid://c8fbmt6yv043s" path="res://assents/World/Sprite-0005.png" id="2_1yyiv"]
+[ext_resource type="PackedScene" uid="uid://cd4e6yriynduh" path="res://scenes/Game/BadEnd.tscn" id="2_owuj7"]
+
+[node name="BadEndCutscene" type="Node2D" unique_id=732347955]
+script = ExtResource("1_1yyiv")
+NextScene = ExtResource("2_owuj7")
+NextSpawnPoint = "badend"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1220971775]
+texture_filter = 1
+offset_right = 1154.0
+offset_bottom = 645.0
+texture = ExtResource("2_1yyiv")

@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cowb5sw6fmxb0"]
+
+[ext_resource type="Texture2D" uid="uid://ctd81njf8x8tl" path="res://assents/objects/Book-af4a.png" id="1_0yos3"]
+[ext_resource type="Script" uid="uid://lyitfkqq0s1s" path="res://scripts/Book.cs" id="1_52m6c"]
+[ext_resource type="AudioStream" uid="uid://cbj1if7b1vwiu" path="res://assents/sound/Book.mp3" id="2_52m6c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa3s1"]
+atlas = ExtResource("1_0yos3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffdyn"]
+atlas = ExtResource("1_0yos3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e503f"]
+atlas = ExtResource("1_0yos3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdc0u"]
+atlas = ExtResource("1_0yos3")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfx74"]
+atlas = ExtResource("1_0yos3")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdvi8"]
+atlas = ExtResource("1_0yos3")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo3n4"]
+atlas = ExtResource("1_0yos3")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rodjq"]
+animations = [{
+"frames": [{
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_pa3s1")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_ffdyn")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_e503f")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_xdc0u")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_kfx74")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_kdvi8")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_uo3n4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0yos3"]
+radius = 15.0
+height = 54.0
+
+[node name="Book" type="Area2D" unique_id=211756509]
+script = ExtResource("1_52m6c")
+InteractSound = ExtResource("2_52m6c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1793165783]
+texture_filter = 1
+position = Vector2(28.000002, 53.75)
+scale = Vector2(1.5625001, 1.734375)
+sprite_frames = SubResource("SpriteFrames_rodjq")
+frame_progress = 0.8001646
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2123176973]
+position = Vector2(26, 54)
+shape = SubResource("CapsuleShape2D_0yos3")

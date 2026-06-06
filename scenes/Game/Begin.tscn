@@ -1,3 +1,98 @@
 [gd_scene format=3 uid="uid://6aa7ebmtk2hd"]
 
+[ext_resource type="Texture2D" uid="uid://cef7jp754tu1a" path="res://assents/World/world-b0a4.png" id="1_8o0gy"]
+[ext_resource type="Script" uid="uid://dny8nxv6lx7br" path="res://scripts/Manager/playAnimation.cs" id="1_ws1gc"]
+[ext_resource type="PackedScene" uid="uid://dmmj18ew6mcd8" path="res://scenes/PlayerScene.tscn" id="2_242jy"]
+[ext_resource type="PackedScene" uid="uid://cowb5sw6fmxb0" path="res://scenes/teste/Book.tscn" id="3_72341"]
+[ext_resource type="PackedScene" uid="uid://vc7oaw5fmitd" path="res://scenes/Door.tscn" id="5_lypwa"]
+[ext_resource type="PackedScene" uid="uid://c7cgq5ew83cc8" path="res://scenes/Game/GoToChurch.tscn" id="5_oqetj"]
+[ext_resource type="PackedScene" uid="uid://e435wd67b4rd" path="res://scenes/Game/Party.tscn" id="6_4gw71"]
+[ext_resource type="AudioStream" uid="uid://dkd7xfixyr6wj" path="res://assents/sound/Soundtrack.mp3" id="8_tbmlp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_242jy"]
+size = Vector2(1155, 179)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8o0gy"]
+a = Vector2(-195, 257)
+b = Vector2(-193, -207)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72341"]
+atlas = ExtResource("1_8o0gy")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ws1gc"]
+atlas = ExtResource("1_8o0gy")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lypwa"]
+atlas = ExtResource("1_8o0gy")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4gw71"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72341")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ws1gc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lypwa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Begin" type="Node2D" unique_id=173409303]
+script = ExtResource("1_ws1gc")
+
+[node name="Collision" type="StaticBody2D" parent="." unique_id=198715733]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=1194690326]
+position = Vector2(573.5, 555.5)
+shape = SubResource("RectangleShape2D_242jy")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Collision" unique_id=686814893]
+position = Vector2(191, 207)
+shape = SubResource("SegmentShape2D_8o0gy")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Collision" unique_id=1425681463]
+position = Vector2(1347, 211)
+shape = SubResource("SegmentShape2D_8o0gy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1519369714]
+texture_filter = 1
+position = Vector2(576, 324.5)
+scale = Vector2(18, 20.28125)
+sprite_frames = SubResource("SpriteFrames_4gw71")
+frame_progress = 0.45168194
+
+[node name="player" parent="." unique_id=1303319094 instance=ExtResource("2_242jy")]
+position = Vector2(528, 434)
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=567285836]
+zoom = Vector2(1.2, 1.2)
+limit_left = -1
+limit_top = 1
+limit_right = 9999998
+limit_bottom = 9999999
+
+[node name="Book" parent="." unique_id=736566895 instance=ExtResource("3_72341")]
+position = Vector2(41, 382)
+CutsceneScene = ExtResource("5_oqetj")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=589800042]
+position = Vector2(532, 433)
+
+[node name="Area2D" parent="." unique_id=2126766943 instance=ExtResource("5_lypwa")]
+position = Vector2(914, 444)
+TargetScene = ExtResource("6_4gw71")
+TargetSpawnPoint = "party"
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1410158284]
+stream = ExtResource("8_tbmlp")
+volume_db = -13.293
+autoplay = true
+parameters/looping = true

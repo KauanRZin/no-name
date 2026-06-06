@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://e435wd67b4rd"]
 
+[ext_resource type="Script" uid="uid://dny8nxv6lx7br" path="res://scripts/Manager/playAnimation.cs" id="1_alb42"]
 [ext_resource type="Texture2D" uid="uid://b71h88s656d5s" path="res://assents/World/partyRoom-b1cb.png" id="1_kuwdt"]
 [ext_resource type="PackedScene" uid="uid://bcsf5oguvhjjp" path="res://scenes/teste/Man.tscn" id="2_alb42"]
 [ext_resource type="PackedScene" uid="uid://conhpcgcso3yp" path="res://scenes/teste/Singer.tscn" id="3_1e2nu"]
 [ext_resource type="PackedScene" uid="uid://ci2umtv7pw8ap" path="res://scenes/teste/Woman.tscn" id="4_gol5u"]
+[ext_resource type="PackedScene" uid="uid://dmmj18ew6mcd8" path="res://scenes/PlayerScene.tscn" id="6_1e2nu"]
+[ext_resource type="PackedScene" uid="uid://om0wkrom4k8u" path="res://scenes/teste/Box.tscn" id="7_gol5u"]
+[ext_resource type="PackedScene" uid="uid://cowb5sw6fmxb0" path="res://scenes/teste/Book.tscn" id="8_o3bco"]
+[ext_resource type="PackedScene" uid="uid://cqe7fr02egwjo" path="res://scenes/Game/BadEndCutscene.tscn" id="9_6sehe"]
+[ext_resource type="AudioStream" uid="uid://dn55fq3jbfvtw" path="res://assents/sound/Party.mp3" id="10_xncqi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kuwdt"]
 atlas = ExtResource("1_kuwdt")
@@ -34,7 +40,19 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Secret" type="Node2D" unique_id=155870849]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1e2nu"]
+size = Vector2(1155, 199)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_gol5u"]
+a = Vector2(-195, 257)
+b = Vector2(-193, -207)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_1e2nu"]
+a = Vector2(-284, 125)
+b = Vector2(-17, 123)
+
+[node name="Party" type="Node2D" unique_id=155870849]
+script = ExtResource("1_alb42")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=278249291]
 texture_filter = 1
@@ -43,11 +61,103 @@ scale = Vector2(18.109375, 20.0625)
 sprite_frames = SubResource("SpriteFrames_56yys")
 frame_progress = 0.6374336
 
-[node name="Man" parent="." unique_id=2089671095 instance=ExtResource("2_alb42")]
-position = Vector2(489, 354)
-
 [node name="Teste2" parent="." unique_id=1839525753 instance=ExtResource("3_1e2nu")]
 position = Vector2(878, 286)
+script = ExtResource("1_alb42")
 
-[node name="Woman" parent="." unique_id=2110473213 instance=ExtResource("4_gol5u")]
-position = Vector2(615, 362)
+[node name="party" type="Marker2D" parent="." unique_id=1912433464]
+position = Vector2(60, 400)
+
+[node name="player" parent="." unique_id=1303319094 instance=ExtResource("6_1e2nu")]
+
+[node name="Collision" type="StaticBody2D" parent="." unique_id=1699059094]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=529807068]
+position = Vector2(573.5, 545.5)
+shape = SubResource("RectangleShape2D_1e2nu")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Collision" unique_id=2118259848]
+position = Vector2(191, 207)
+shape = SubResource("SegmentShape2D_gol5u")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Collision" unique_id=1660550495]
+position = Vector2(1347, 211)
+shape = SubResource("SegmentShape2D_gol5u")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Collision" unique_id=1256599643]
+position = Vector2(191, 207)
+shape = SubResource("SegmentShape2D_gol5u")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Collision" unique_id=2129010459]
+position = Vector2(1152, 262)
+shape = SubResource("SegmentShape2D_1e2nu")
+
+[node name="Man4" parent="." unique_id=1609699399 instance=ExtResource("2_alb42")]
+position = Vector2(1399, 1056)
+script = ExtResource("1_alb42")
+
+[node name="Woman2" parent="Man4" unique_id=1828681938 instance=ExtResource("4_gol5u")]
+position = Vector2(-985, -695)
+script = ExtResource("1_alb42")
+
+[node name="Woman3" parent="Man4" unique_id=1743081460 instance=ExtResource("4_gol5u")]
+position = Vector2(-1061, -696)
+script = ExtResource("1_alb42")
+
+[node name="Man5" parent="Man4" unique_id=1038800122 instance=ExtResource("2_alb42")]
+position = Vector2(-845, -706)
+script = ExtResource("1_alb42")
+
+[node name="Man3" parent="Man4" unique_id=115616501 instance=ExtResource("2_alb42")]
+position = Vector2(-684, -708)
+script = ExtResource("1_alb42")
+
+[node name="Man2" parent="Man4" unique_id=421912695 instance=ExtResource("2_alb42")]
+position = Vector2(-757, -708)
+script = ExtResource("1_alb42")
+
+[node name="Woman" parent="Man4" unique_id=2110473213 instance=ExtResource("4_gol5u")]
+position = Vector2(-782, -691)
+script = ExtResource("1_alb42")
+
+[node name="Man" parent="Man4" unique_id=2089671095 instance=ExtResource("2_alb42")]
+position = Vector2(-897, -704)
+script = ExtResource("1_alb42")
+
+[node name="Box" parent="." unique_id=665540359 instance=ExtResource("7_gol5u")]
+position = Vector2(1077, 348)
+
+[node name="Box4" parent="Box" unique_id=570293822 instance=ExtResource("7_gol5u")]
+position = Vector2(-900, -196)
+
+[node name="Box2" parent="Box" unique_id=1693205411 instance=ExtResource("7_gol5u")]
+position = Vector2(-394, -199)
+
+[node name="Box3" parent="Box" unique_id=952177641 instance=ExtResource("7_gol5u")]
+position = Vector2(-154, -200)
+
+[node name="Box5" parent="Box" unique_id=721437418 instance=ExtResource("7_gol5u")]
+position = Vector2(-527, -198)
+
+[node name="Woman5" parent="." unique_id=1514201373 instance=ExtResource("4_gol5u")]
+position = Vector2(694, 361)
+script = ExtResource("1_alb42")
+
+[node name="Woman4" parent="." unique_id=723555292 instance=ExtResource("4_gol5u")]
+position = Vector2(468, 360)
+script = ExtResource("1_alb42")
+
+[node name="Box5" parent="." unique_id=1274224642 instance=ExtResource("7_gol5u")]
+position = Vector2(348, 159)
+
+[node name="Box5" parent="Box5" unique_id=1975080614 instance=ExtResource("7_gol5u")]
+position = Vector2(712, -11)
+
+[node name="Book" parent="." unique_id=211756509 instance=ExtResource("8_o3bco")]
+position = Vector2(1086, 362)
+CutsceneScene = ExtResource("9_6sehe")
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=831905912]
+stream = ExtResource("10_xncqi")
+autoplay = true
+parameters/looping = true

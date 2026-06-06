@@ -3,11 +3,20 @@ using System;
 
 public partial class StateMove : PlayerState
 {
+	[Export] public AudioStream MoveSound { get; set; }
+
 	// Called when the node enters the scene tree for the first time.
 	public override void Enter()
 	{
 		GD.Print("Andando");
-		//Player.GetNode<AnimationPlayer>("AnimationPlayer").Play("run");
+		var sfx = Player.GetNodeOrNull<AudioStreamPlayer>("SFX");
+
+		if (sfx != null && MoveSound != null)
+        {
+            sfx.Stream = MoveSound;
+            sfx.Play();
+        }
+
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
